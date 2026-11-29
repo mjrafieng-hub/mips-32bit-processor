@@ -101,3 +101,10 @@ mips-32bit-processor/
 **Mohammad Javad Rafieian**  
 *Electrical & Electronics Engineering — Shahid Bahonar University of Kerman*  
 🔗 [GitHub Profile](https://github.com/mjrafieng-hub)
+
+
+---
+### 🎓 Academic Context
+This project was developed as part of the **Digital System Design II** course at **Shahid Bahonar University of Kerman**.
+- **Instructor:** [Dr.Ali_Mahani]
+- **Semester:** Fall 1405 (2026)
