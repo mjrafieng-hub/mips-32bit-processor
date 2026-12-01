@@ -14,8 +14,7 @@ module DataMemory(
             data_mem[Address[7:0]] <= Write_data;
         end
     end
-
-    // خواندن ترکیبی برای معماری Single-Cycle
+	 
     assign Read_data = (MemRead) ? data_mem[Address[7:0]] : 32'b0;
      
 endmodule

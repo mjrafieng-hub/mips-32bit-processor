@@ -4,12 +4,13 @@ module TopModule(
     input clk, rst,
     output reg [31:0] inst,
     output reg [31:0] pcout,
-    output reg [31:0] memory
+    output reg [31:0] memory,
+	 output reg [31:0] alu_res
 );
 
     wire [3:0] ALUOp;
     wire RegDst, Jump, Branch, MemRead, MemtoReg, MemWrite, ALUSrc, RegWrite;
-    wire Zero, PCSrc;
+    wire Zero, PCSrc, Branch_AND;
 
     reg  [31:0] PC_out;
     wire [31:0] PC_in, PC_plus_1, Branch_Target, Jump_Address, Branch_Mux_Out;
@@ -76,12 +77,12 @@ module TopModule(
     );
 
     assign Write_data = (MemtoReg) ? Read_data : ALU_result;
-    and Branch_AND (PCSrc, Branch, Zero);
+    assign Branch_AND = Branch & Zero;
 
     assign PC_plus_1      = PC_out + 32'd1;
     assign Branch_Target  = PC_plus_1 + Sign_extend_out;
-    assign Branch_Mux_Out = (PCSrc) ? Branch_Target : PC_plus_1;
-    assign Jump_Address   = {PC_plus_1[31:26], Instruction[25:0]};
+    assign Branch_Mux_Out = (Branch_AND) ? Branch_Target : PC_plus_1;
+    assign Jump_Address   = {PC_plus_1[31:28], Instruction[25:0], 2'b0};
     assign PC_in          = (Jump) ? Jump_Address : Branch_Mux_Out;
 
     always @(posedge clk or posedge rst) begin
@@ -95,6 +96,7 @@ module TopModule(
         pcout  <= PC_out;
         memory <= Write_data;
         inst   <= Instruction;
+		  alu_res <= ALU_result;
     end
 
 endmodule

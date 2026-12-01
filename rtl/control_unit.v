@@ -17,8 +17,8 @@ module ControlUnit(
             6'b000100 : Control_Signal = 12'b010001000100; // slti
             6'b000101 : Control_Signal = 12'b010101101100; // lw 
             6'b000110 : Control_Signal = 12'b011000010100; // sw
-            6'b000111 : Control_Signal = 12'b011110000100; // beq
-            6'b001000 : Control_Signal = 12'b100010000100; // bne
+            6'b000111 : Control_Signal = 12'b011110000000; // beq
+            6'b001000 : Control_Signal = 12'b100010000000; // bne
             6'b001001 : Control_Signal = 12'b100100000001; // j
             default   : Control_Signal = 12'b000000000000;
         endcase

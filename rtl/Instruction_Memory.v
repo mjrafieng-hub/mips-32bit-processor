@@ -8,7 +8,7 @@ module InstructionMemory (
     reg [31:0] Memory [31:0];
     integer i;
 
-    // خواندن ترکیبی برای معماری Single-Cycle
+   
     assign Instruction = Memory[Read_address[4:0]];
 /*
     initial begin
@@ -28,7 +28,6 @@ module InstructionMemory (
     end
     */
     initial begin
-    Instruction = 32'b0;
     for (i = 0; i < 32; i = i + 1) begin
         Memory[i] = 32'b0;
     end
@@ -39,10 +38,10 @@ module InstructionMemory (
     Memory[3] = 32'b000000_00101_00100_00101_00000_100001; // sub r5, r5, r4 (R5 = 3 - 1 = 2)
     Memory[4] = 32'b000110_00000_00101_0000000000001011; // sw r5, 11(r0)   (DataMem[11] = 2)
     Memory[5] = 32'b000101_00000_00111_0000000000001011; // lw r7, 11(r0)   (R7 = DataMem[11] = 2)
-    Memory[6] = 32'b000001_00111_00111_0000000000000000; // addi r7, r7, 0 (R7 = 2 + 0 = 2)
-    Memory[7] = 32'b000000_00110_00100_00110_00000_100001; // sub r6, r6, r4 (R6 = 3 - 1 = 2)
-    Memory[8] = 32'b001000_00000_00110_1111111111111010; // bne r6, r0, -6 (آفست منفی به دستور sub)
-    Memory[9] = 32'b001001_000000000000000000000000000; // jump
+    Memory[6] = 32'b000000_00110_00100_00110_00000_100001; // sub r6, r6, r4 (R6 = 3 - 1 = 2)
+    Memory[7] = 32'b000001_00111_00111_0000000000000000; // addi r7, r7, 0 (R7 = 2 + 0 = 2)
+    Memory[8] = 32'b001000_00000_00110_1111111111111010; // bne r6, r0, -6 
+    Memory[9] = 32'b001001_00000000000000000000000000; // jump
 end
 
 

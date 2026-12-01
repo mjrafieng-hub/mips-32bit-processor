@@ -21,7 +21,7 @@ module RegisterFile(
     
 initial begin
     registers[0]  = 32'd0;
-    registers[1]  = 32 me= 32'd5;
+    registers[1]  = 32'd5;
     registers[2]  = 32'd5;
     registers[10] = 32'd2; 
 end
